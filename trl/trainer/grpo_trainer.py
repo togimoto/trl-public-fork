@@ -790,7 +790,7 @@ class GRPOTrainer(BaseTrainer):
             self._signature_columns = ["prompt", "image", "images"]
 
     # This method overrides `Trainer.get_train_dataloader` to support our custom batching strategy.
-    # Instead of returning a standard per-step batch (i.e., `per_device_batch_size), our dataloader loads an
+    # Instead of returning a standard per-step batch (i.e., `per_device_batch_size`), our dataloader loads an
     # *generation* batch (i.e., `per_device_batch_size × steps_per_generation`). This allows us to generate completions
     # once every steps_per_generation step—rather than once per accumulation step—which is significantly more
     # efficient. The only change from the original implementation is multiplying the batch size by
